@@ -84,7 +84,7 @@ function PrismWorkspace() {
 
   const [themeMode, setThemeMode] = useState<'dark' | 'light'>(() => {
     const saved = localStorage.getItem('prism_theme');
-    return saved === 'light' ? 'light' : 'dark';
+    return saved === 'dark' ? 'dark' : 'light';
   });
 
   const [navSection, setNavSection] = useState<NavSection>('chats');
@@ -165,7 +165,7 @@ function PrismWorkspace() {
         await setDoc(privateRef, {
           uid: u.uid,
           email: (u.email || '').slice(0, 120),
-          themeMode: 'dark',
+          themeMode: 'light',
           readReceiptsEnabled: true,
           lastSeenVisible: true,
           updatedAt: serverTimestamp(),
