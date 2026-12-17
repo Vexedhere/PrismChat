@@ -1,0 +1,6 @@
+{
+  "name": "Prism Chat",
+  "description": "Unified real-time messaging, Stories, Reels, Broadcast Channels, and HD Calls in a sleek workspace.",
+  "requestFramePermissions": ["camera", "microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
