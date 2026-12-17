@@ -653,17 +653,13 @@ function PrismWorkspace() {
 
   const NAV_ITEMS: { id: NavSection; label: string; icon: typeof MessageSquare }[] = [
     { id: 'chats', label: 'Chats', icon: MessageSquare },
-    { id: 'stories', label: 'Stories', icon: CircleDot },
-    { id: 'feed', label: 'Reels', icon: Film },
-    { id: 'communities', label: 'Spaces', icon: Radio },
     { id: 'calls', label: 'Calls', icon: Phone },
-    { id: 'vault', label: 'Vault', icon: Bookmark },
   ];
 
   return (
     <div className="prism-shell h-screen w-screen overflow-hidden flex flex-col md:flex-row bg-zinc-50 dark:bg-[#09090B] text-zinc-950 dark:text-zinc-100">
       {/* Desktop Left App Rail */}
-      <aside className="prism-rail hidden md:flex w-[68px] border-r border-zinc-200 dark:border-zinc-800/80 bg-white dark:bg-[#111114] flex-col items-center justify-between py-4 shrink-0">
+      <aside className="prism-rail hidden md:flex w-[76px] border-r border-zinc-200 dark:border-zinc-800/80 bg-white dark:bg-[#111114] flex-col items-center justify-between py-4 shrink-0">
         <div className="flex flex-col items-center gap-3 w-full">
           <button
             type="button"
@@ -736,12 +732,12 @@ function PrismWorkspace() {
         <section
           className={`prism-inbox ${
             mobileThreadOpen ? 'hidden md:flex' : 'flex'
-          } w-full md:w-[340px] border-r border-zinc-200 dark:border-zinc-800/80 bg-white dark:bg-[#111114] flex-col h-full shrink-0`}
+          } w-full md:w-[390px] border-r border-zinc-200 dark:border-zinc-800/80 bg-white dark:bg-[#111114] flex-col h-full shrink-0`}
         >
           {/* Sidebar Header */}
           <div className="prism-inbox-header h-16 px-4 border-b border-zinc-200 dark:border-zinc-800/80 flex items-center justify-between shrink-0">
             <div className="flex items-center gap-2">
-              <h1 className="font-display text-lg font-bold tracking-tight">Prism Chat</h1>
+              <h1 className="font-display text-lg font-bold tracking-tight">Prism<span className="text-violet-600">.</span></h1>
             </div>
             <div className="flex items-center gap-1">
               <button
@@ -771,66 +767,9 @@ function PrismWorkspace() {
                 type="text"
                 value={chatSearch}
                 onChange={(e) => setChatSearch(e.target.value)}
-                placeholder="Search threads or messages..."
+                placeholder="Search messages..."
                 className="flex-1 bg-transparent text-sm focus:outline-none min-w-0"
               />
-            </div>
-          </div>
-
-          {/* Instagram 24h Notes Strip */}
-          <div className="px-3.5 py-2 border-b border-zinc-200/70 dark:border-zinc-800/70 shrink-0">
-            <div className="flex items-center gap-3 overflow-x-auto no-scrollbar py-1">
-              <button
-                type="button"
-                onClick={() => setNoteModalOpen(true)}
-                className="flex flex-col items-center gap-1 shrink-0 w-16 group"
-              >
-                <div className="relative">
-                  <Avatar src={myAvatar} name={myName} size="md" isOnline={wsConnected} />
-                  <span className="absolute -top-2 left-1/2 -translate-x-1/2 max-w-[74px] truncate px-2 py-0.5 rounded-lg bg-zinc-100 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-[10px] font-medium shadow-sm">
-                    {currentUserPublic?.noteText || 'Note...'}
-                  </span>
-                </div>
-                <span className="text-[11px] text-zinc-500 truncate w-full text-center">
-                  Your Note
-                </span>
-              </button>
-
-              {usersPublic
-                .filter((u) => u.uid !== firebaseUser.uid && u.noteText)
-                .map((u) => (
-                  <button
-                    key={u.uid}
-                    type="button"
-                    onClick={() => {
-                      const existingDm = allChats.find(
-                        (c) => c.type === 'dm' && c.memberIds.includes(u.uid)
-                      );
-                      if (existingDm) {
-                        setActiveChatId(existingDm.id);
-                        setMobileThreadOpen(true);
-                      } else {
-                        setNewChatOpen(true);
-                      }
-                    }}
-                    className="flex flex-col items-center gap-1 shrink-0 w-16"
-                  >
-                    <div className="relative">
-                      <Avatar
-                        src={u.avatarUrl}
-                        name={u.displayName}
-                        size="md"
-                        isOnline={onlineUidSet.has(u.uid)}
-                      />
-                      <span className="absolute -top-2 left-1/2 -translate-x-1/2 max-w-[74px] truncate px-2 py-0.5 rounded-lg bg-indigo-600 text-white text-[10px] font-medium shadow-sm">
-                        {u.noteText}
-                      </span>
-                    </div>
-                    <span className="text-[11px] text-zinc-600 dark:text-zinc-300 truncate w-full text-center">
-                      {u.displayName.split(' ')[0]}
-                    </span>
-                  </button>
-                ))}
             </div>
           </div>
 
