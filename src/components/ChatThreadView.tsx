@@ -362,7 +362,7 @@ export function ChatThreadView({
   }, [typingUsers, chat, isPeerOnline]);
 
   return (
-    <div className="flex-1 flex flex-col h-full min-w-0 relative">
+    <div className="prism-thread flex-1 flex flex-col h-full min-w-0 relative">
       {/* Hidden file inputs */}
       <input
         ref={imageInputRef}
@@ -395,7 +395,7 @@ export function ChatThreadView({
       />
 
       {/* Thread Header */}
-      <header className="h-16 px-4 border-b border-zinc-200 dark:border-zinc-800/80 bg-white/90 dark:bg-[#111114]/90 backdrop-blur-md flex items-center justify-between gap-3 shrink-0 z-20">
+      <header className="prism-thread-header h-16 px-4 border-b border-zinc-200 dark:border-zinc-800/80 bg-white/90 dark:bg-[#111114]/90 backdrop-blur-md flex items-center justify-between gap-3 shrink-0 z-20">
         <div className="flex items-center gap-3 min-w-0">
           <button
             type="button"
@@ -515,7 +515,7 @@ export function ChatThreadView({
       )}
 
       {/* Messages Canvas */}
-      <div className={`flex-1 overflow-y-auto px-4 sm:px-6 py-5 space-y-3 ${wallpaperClass}`}>
+      <div className={`prism-message-canvas flex-1 overflow-y-auto px-4 sm:px-6 py-5 space-y-3 ${wallpaperClass}`}>
         <div className="max-w-3xl mx-auto space-y-3">
           {visibleMessages.length === 0 ? (
             <div className="py-16 text-center space-y-2">
@@ -662,7 +662,7 @@ export function ChatThreadView({
 
                     {/* Message Bubble */}
                     <div
-                      className={`rounded-2xl px-3.5 py-2.5 text-sm leading-relaxed ${
+                      className={`prism-bubble ${isMe ? "prism-bubble-out" : "prism-bubble-in"} rounded-2xl px-3.5 py-2.5 text-sm leading-relaxed ${
                         msg.isDeleted
                           ? 'border border-zinc-200 dark:border-zinc-800 bg-transparent text-zinc-400 italic'
                           : isMe
@@ -930,7 +930,7 @@ export function ChatThreadView({
       </div>
 
       {/* Composer Area */}
-      <footer className="border-t border-zinc-200 dark:border-zinc-800/80 bg-white dark:bg-[#111114] p-3 sm:px-5 shrink-0 relative">
+      <footer className="prism-composer border-t border-zinc-200 dark:border-zinc-800/80 bg-white dark:bg-[#111114] p-3 sm:px-5 shrink-0 relative">
         {/* Reply / Edit Banner */}
         {(replyTo || editingMsg) && (
           <div className="max-w-3xl mx-auto mb-2.5 px-3.5 py-2 rounded-xl bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 flex items-center justify-between gap-3">
