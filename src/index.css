@@ -74,3 +74,111 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+
+/* Prism refresh — airy, playful, creator-first visual system */
+:root {
+  color-scheme: light;
+  --prism-accent: #7657f6;
+  --prism-accent-soft: #f0ecff;
+  --prism-ink: #191725;
+  --prism-muted: #89869a;
+  --prism-line: #eeedf2;
+  --prism-canvas: #faf9fc;
+}
+html, body, #root {
+  min-height: 100%;
+}
+body {
+  background: var(--prism-canvas);
+  color: var(--prism-ink);
+  letter-spacing: -0.012em;
+  -webkit-font-smoothing: antialiased;
+}
+button, a, input, textarea {
+  -webkit-tap-highlight-color: transparent;
+}
+button {
+  transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease, transform 180ms cubic-bezier(.2,.8,.2,1), box-shadow 180ms ease;
+}
+button:active {
+  transform: scale(.975);
+}
+:focus-visible {
+  outline: 3px solid rgb(118 87 246 / 28%);
+  outline-offset: 2px;
+}
+::selection {
+  background: rgb(118 87 246 / 18%);
+}
+.bg-zinc-50 {
+  background-color: #faf9fc !important;
+}
+.bg-white {
+  background-color: #fff !important;
+}
+.border-zinc-200, .border-zinc-200\/70 {
+  border-color: #eeedf2 !important;
+}
+.text-indigo-600, .text-indigo-500 {
+  color: var(--prism-accent) !important;
+}
+.bg-indigo-600 {
+  background: linear-gradient(135deg, #8065ff 0%, #6747ed 100%) !important;
+  box-shadow: 0 7px 18px rgb(118 87 246 / 17%);
+}
+.bg-indigo-600\/10, .bg-indigo-600\/12 {
+  background-color: #f1edff !important;
+}
+.rounded-xl {
+  border-radius: 16px;
+}
+.rounded-2xl {
+  border-radius: 22px;
+}
+.rounded-3xl {
+  border-radius: 28px;
+}
+input, textarea {
+  accent-color: var(--prism-accent);
+}
+input:not([type="checkbox"]):not([type="radio"]), textarea {
+  transition: border-color 160ms ease, box-shadow 160ms ease, background-color 160ms ease;
+}
+input:focus, textarea:focus {
+  border-color: rgb(118 87 246 / 55%);
+}
+@keyframes prismFloatIn {
+  from { opacity: 0; transform: translateY(12px) scale(.985); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.animate-subtle-pop {
+  animation: prismFloatIn 260ms cubic-bezier(.2,.8,.2,1) both;
+}
+@media (hover: hover) {
+  button:hover {
+    transition-duration: 180ms;
+  }
+  .hover\\:-translate-y-0\\.5:hover {
+    box-shadow: 0 12px 28px rgb(35 24 72 / 9%);
+  }
+}
+.dark body {
+  background: #101014;
+  color: #f4f2f8;
+}
+.dark .bg-zinc-50 {
+  background-color: #101014 !important;
+}
+.dark .bg-white {
+  background-color: #17171d !important;
+}
+.dark .border-zinc-200, .dark .border-zinc-200\\/70 {
+  border-color: #292832 !important;
+}
+.dark .bg-indigo-600\\/10, .dark .bg-indigo-600\\/12 {
+  background-color: rgb(118 87 246 / 15%) !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  button { transition: none !important; }
+}
