@@ -661,9 +661,9 @@ function PrismWorkspace() {
   ];
 
   return (
-    <div className="h-screen w-screen overflow-hidden flex flex-col md:flex-row bg-zinc-50 dark:bg-[#09090B] text-zinc-950 dark:text-zinc-100">
+    <div className="prism-shell h-screen w-screen overflow-hidden flex flex-col md:flex-row bg-zinc-50 dark:bg-[#09090B] text-zinc-950 dark:text-zinc-100">
       {/* Desktop Left App Rail */}
-      <aside className="hidden md:flex w-[68px] border-r border-zinc-200 dark:border-zinc-800/80 bg-white dark:bg-[#111114] flex-col items-center justify-between py-4 shrink-0">
+      <aside className="prism-rail hidden md:flex w-[68px] border-r border-zinc-200 dark:border-zinc-800/80 bg-white dark:bg-[#111114] flex-col items-center justify-between py-4 shrink-0">
         <div className="flex flex-col items-center gap-3 w-full">
           <button
             type="button"
@@ -734,12 +734,12 @@ function PrismWorkspace() {
       {/* Chats Sidebar Column (visible in 'chats' section; full width on mobile when thread closed) */}
       {navSection === 'chats' && (
         <section
-          className={`${
+          className={`prism-inbox ${
             mobileThreadOpen ? 'hidden md:flex' : 'flex'
           } w-full md:w-[340px] border-r border-zinc-200 dark:border-zinc-800/80 bg-white dark:bg-[#111114] flex-col h-full shrink-0`}
         >
           {/* Sidebar Header */}
-          <div className="h-16 px-4 border-b border-zinc-200 dark:border-zinc-800/80 flex items-center justify-between shrink-0">
+          <div className="prism-inbox-header h-16 px-4 border-b border-zinc-200 dark:border-zinc-800/80 flex items-center justify-between shrink-0">
             <div className="flex items-center gap-2">
               <h1 className="font-display text-lg font-bold tracking-tight">Prism Chat</h1>
             </div>
